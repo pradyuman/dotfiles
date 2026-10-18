@@ -36,7 +36,7 @@
    (green      '("#86b187" "#819b69" "green"        )) ;; badger-green, zenwritten-green
    (teal       '("#65a399" "#8bae68" "brightgreen"  )) ;; badger-teal, zenwritten-brightgreen
    (yellow     '("#e0d063" "#ecbe7b" "yellow"       )) ;; badger-yellow
-   (blue       '("#8ac6f2" "#61abda" "brightblue"   )) ;; badger-blue, zenwritten-brightblue
+   (blue       '("#8db8de" "#61abda" "brightblue"   )) ;; desaturated badger-blue, zenwritten-brightblue
    (dark-blue  '("#2257a0" "#2257a0" "blue"         )) ;;
    (magenta    '("#e18cbb" "#cf86c1" "brightmagenta")) ;; badger-pink, zenwritten-brightmagenta
    (violet     '("#bf93c3" "#b279a7" "magenta"      )) ;; badger-violet, zenwritten-magenta
