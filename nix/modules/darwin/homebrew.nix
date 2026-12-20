@@ -22,6 +22,7 @@
       "music-presence"
       "notion"
       "numi"
+      "rex-app"
       "tableplus"
       "wallspace"
       "work-louder-input"

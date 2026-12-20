@@ -49,7 +49,6 @@
         apollographql.vscode-apollo
         bbenoist.nix
         eamodio.gitlens
-        github.copilot
         mattn.lisp
         ms-azuretools.vscode-docker
         ms-vscode-remote.remote-containers
