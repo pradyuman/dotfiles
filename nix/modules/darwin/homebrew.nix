@@ -9,6 +9,7 @@
 
     casks = [
       "1password"
+      "antigravity"
       "aside"
       "claude"
       "cleanshot"

@@ -43,6 +43,7 @@
     rustfmt
 
     # LLM
+    antigravity-cli
     claude-code
     codex
     ollama
