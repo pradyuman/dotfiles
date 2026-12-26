@@ -31,10 +31,6 @@
         };
         "update.mode" = "none";
         "vim.useSystemClipboard" = true;
-        "yaml.completion" = true;
-        "yaml.format.enable" = true;
-        "yaml.schemaStore.enable" = true;
-        "yaml.validate" = true;
 
         # Metals
         "metals.javaHome" = pkgs.openjdk8;

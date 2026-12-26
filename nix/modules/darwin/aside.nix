@@ -2,19 +2,16 @@
 
 let
   asidePolicy = (pkgs.formats.plist { }).generate "at.studio.AsideBrowser.plist" {
-    ExtensionSettings = {
-      # 1Password - Password Manager
-      "aeblfdkhhhdcdjpifhhbdiojplfjncoa" = {
-        installation_mode = "force_installed";
-        update_url = "https://clients2.google.com/service/update2/crx";
-      };
-
-      # React Developer Tools
-      "fmkadmapgofadopljbjfkapdkoienihi" = {
-        installation_mode = "force_installed";
-        update_url = "https://clients2.google.com/service/update2/crx";
-      };
-    };
+    ExtensionSettings =
+      lib.genAttrs
+        [
+          "aeblfdkhhhdcdjpifhhbdiojplfjncoa" # 1Password
+          "fmkadmapgofadopljbjfkapdkoienihi" # React Developer Tools
+        ]
+        (_: {
+          installation_mode = "force_installed";
+          update_url = "https://clients2.google.com/service/update2/crx";
+        });
   };
 in
 {

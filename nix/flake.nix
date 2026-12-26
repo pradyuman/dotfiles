@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    flake-parts.url = "github:hercules-ci/flake-parts";
     determinate.url = "github:DeterminateSystems/determinate";
 
     nix-darwin = {
@@ -55,50 +56,35 @@
 
   outputs =
     inputs@{
-      self,
-      nixpkgs,
-      determinate,
+      flake-parts,
       nix-darwin,
-      home-manager,
       treefmt-nix,
       ...
     }:
-    {
-      homeModules.default = ./modules/home;
-      darwinModules.default = ./modules/darwin;
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [ treefmt-nix.flakeModule ];
 
-      darwinConfigurations.astraea = nix-darwin.lib.darwinSystem {
-        system = "aarch64-darwin";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./machines/astraea/darwin.nix
-        ];
+      systems = [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ];
+
+      perSystem = {
+        treefmt.programs = {
+          nixfmt.enable = true;
+          stylua.enable = true;
+        };
       };
 
-      formatter =
-        let
-          systems = [
-            "aarch64-darwin"
-            "x86_64-linux"
-          ];
-        in
-        builtins.listToAttrs (
-          map (system: {
-            name = system;
-            value =
-              let
-                pkgs = nixpkgs.legacyPackages.${system};
-                treefmt = treefmt-nix.lib.evalModule pkgs {
-                  projectRootFile = "flake.nix";
-                  programs = {
-                    nixfmt.enable = true;
-                    stylua.enable = true;
-                  };
-                };
-              in
-              treefmt.config.build.wrapper;
-          }) systems
-        );
+      flake = {
+        homeModules.default = ./modules/home;
+        darwinModules.default = ./modules/darwin;
 
+        darwinConfigurations.astraea = nix-darwin.lib.darwinSystem {
+          system = "aarch64-darwin";
+          specialArgs = { inherit inputs; };
+          modules = [ ./machines/astraea/darwin.nix ];
+        };
+      };
     };
 }

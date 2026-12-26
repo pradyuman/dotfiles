@@ -1,4 +1,5 @@
 local map = vim.keymap.set
+local extra = require("mini.extra")
 local jump = require("mini.jump2d")
 local pick = require("mini.pick")
 local picker = require("picker")
@@ -22,15 +23,15 @@ end, { desc = "Documentation" })
 map("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename symbol" })
 
 map("n", "<leader>cs", function()
-  require("mini.extra").pickers.lsp({ scope = "document_symbol" })
+  extra.pickers.lsp({ scope = "document_symbol" })
 end, { desc = "Document symbols" })
 
 map("n", "<leader>cx", function()
-  require("mini.extra").pickers.diagnostic({ scope = "current" })
+  extra.pickers.diagnostic({ scope = "current" })
 end, { desc = "Buffer diagnostics" })
 
 map("n", "<leader>cX", function()
-  require("mini.extra").pickers.diagnostic()
+  extra.pickers.diagnostic()
 end, { desc = "All diagnostics" })
 
 -- Files
@@ -47,11 +48,11 @@ map("n", "<leader>gg", "<Cmd>Neogit<CR>", { desc = "Git status" })
 
 -- Search
 map("n", "<leader>sb", function()
-  require("mini.extra").pickers.buf_lines({ scope = "current" })
+  extra.pickers.buf_lines({ scope = "current" })
 end, { desc = "Search buffer" })
 
 map("n", "<leader>sh", function()
-  require("mini.extra").pickers.history({ scope = "/" })
+  extra.pickers.history({ scope = "/" })
 end, { desc = "Search history" })
 
 map({ "n", "x", "o" }, "<leader>sj", function()

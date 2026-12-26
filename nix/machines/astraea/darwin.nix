@@ -13,10 +13,7 @@
 
   networking.hostName = "astraea";
 
-  users.users.pmn = {
-    name = "pmn";
-    home = "/Users/pmn";
-  };
+  users.users.pmn.home = "/Users/pmn";
 
   home-manager = {
     useGlobalPkgs = true;

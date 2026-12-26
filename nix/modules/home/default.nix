@@ -16,14 +16,14 @@
     ./zsh.nix
   ];
 
-  home.sessionVariables = {
-    EDITOR = "nvim";
-  };
+  home.sessionVariables.EDITOR = "nvim";
 
   home.packages = with pkgs; [
     # Utils
+    fd
     just
     nmap
+    ripgrep
     unzip
     wget
 
@@ -57,7 +57,6 @@
     htop.enable = true;
     jq.enable = true;
     starship.enable = true;
-    tmux.enable = true;
     zoxide.enable = true;
   };
 }

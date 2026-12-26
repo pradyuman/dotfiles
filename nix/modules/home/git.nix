@@ -1,10 +1,12 @@
+{ config, ... }:
+
 {
   programs.git = {
     enable = true;
 
     signing = {
       signByDefault = true;
-      key = "4378CA1B422BBB4C";
+      key = config.programs.gpg.settings.default-key;
     };
 
     ignores = [

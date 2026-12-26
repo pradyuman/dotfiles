@@ -7,9 +7,6 @@
 (setq doom-theme 'pmn-zenbadger)
 (setq display-line-numbers-type t)
 
-(after! doom-modeline
-  (setq doom-modeline-check-simple-format t))
-
 (defun set-doom-font-by-monitor-resolution ()
   (let* ((attrs (frame-monitor-attributes))
          (geometry (alist-get 'geometry attrs))
@@ -33,9 +30,11 @@
   (map! :map treemacs-mode-map
         [mouse-1] #'treemacs-single-click-expand-action))
 
-(after! corfu
+(after! corfu-auto
   (setq corfu-auto-delay 0.1
-        corfu-auto-prefix 1)
+        corfu-auto-prefix 1))
+
+(after! corfu
   ;; Hide Corfu suggestions without exiting insert mode.
   (map! :map corfu-map
         :i "ESC" #'corfu-quit
@@ -45,7 +44,7 @@
 ;; Programming Defaults
 ;; --------------------
 
-(setq tab-width 2)
+(setq-default tab-width 2)
 
 ;; --------------
 ;; Language Tools
@@ -57,23 +56,14 @@
              ("\\.mjs\\'" . typescript-ts-mode)
              ("\\.mts\\'" . typescript-ts-mode)
              ("\\.cjs\\'" . typescript-ts-mode)
-             ("\\.ts\\'"  . typescript-ts-mode)
-             ("\\.jsx\\'" . tsx-ts-mode)
-             ("\\.tsx\\'" . tsx-ts-mode)
-             ("\\.json\\'" . json-ts-mode)
-             ("\\.yaml\\'" . yaml-ts-mode)
-             ("\\Dockerfile\\'" . dockerfile-ts-mode)))
+             ("\\.jsx\\'" . tsx-ts-mode)))
     (add-to-list 'auto-mode-alist mapping))
 
   (dolist (mapping
            '((css-mode . css-ts-mode)
-             (typescript-mode . typescript-ts-mode)
              (js-mode . typescript-ts-mode)
-             (js2-mode . typescript-ts-mode)
-             (json-mode . json-ts-mode)
              (js-json-mode . json-ts-mode)))
-    (add-to-list 'major-mode-remap-alist mapping))
-  (setq treesit-font-lock-level 4))
+    (add-to-list 'major-mode-remap-alist mapping)))
 
 (after! lsp-mode
   (setq lsp-idle-delay 0.1))
@@ -82,8 +72,7 @@
 (defun +rust-disable-standalone-flymake-h ()
   (remove-hook 'flymake-diagnostic-functions #'rust-ts-flymake t))
 
-(add-hook! '(rust-ts-mode-hook rustic-mode-hook)
-           #'+rust-disable-standalone-flymake-h)
+(add-hook! 'rust-ts-mode-hook #'+rust-disable-standalone-flymake-h)
 
 (use-package! lsp-biome
   :preface
@@ -94,7 +83,16 @@
   :config
   (add-hook 'lsp-biome-active-hook #'+biome-setup-h))
 
+(after! lsp-javascript
+  (setq lsp-clients-tsgo-path "tsc"))
+
 (add-hook! '(typescript-ts-mode-hook tsx-ts-mode-hook) #'lsp-deferred)
+
+(use-package! rainbow-mode
+  :hook
+  (prog-mode . rainbow-mode)
+  (text-mode . rainbow-mode)
+  (conf-mode . rainbow-mode))
 
 (use-package! rainbow-delimiters
   :hook

@@ -1,7 +1,5 @@
 -- Show diagnostics in a floating window
 vim.diagnostic.config({
-  virtual_text = false,
-  virtual_lines = false,
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = " ●",

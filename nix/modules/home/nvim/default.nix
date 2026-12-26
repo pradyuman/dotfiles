@@ -6,32 +6,24 @@
 }:
 
 let
-  codediff-watcher-version = "0.23.2";
-  codediff-watcher = pkgs.fetchzip {
-    url = "https://github.com/esmuellert/codediff/releases/download/v${codediff-watcher-version}/codediff-watcher-${codediff-watcher-version}-macos-arm64.tar.gz";
-    hash = "sha256-IiWOlWRh+dFHEhKvBXUTafEbrOLvhXA9RnYvZm5BdaE=";
-    stripRoot = false;
-  };
-
   lsp-servers = with pkgs; {
     # Languages
+    inherit nixd;
     bashls = bash-language-server;
     lua_ls = lua-language-server;
-    nixd = nixd;
-    ts_ls = typescript-language-server;
+    tsc = typescript;
 
     # Web
-    biome = biome;
+    inherit biome;
     cssls = vscode-langservers-extracted;
     html = vscode-langservers-extracted;
 
     # Data and documents
+    inherit marksman taplo;
     jsonls = vscode-langservers-extracted;
-    marksman = marksman;
-    taplo = taplo;
     yamlls = yaml-language-server;
   };
-  rustowl = inputs.rustowl.packages.${pkgs.system};
+  rustowl = inputs.rustowl.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   programs.neovim = {
@@ -66,8 +58,7 @@ in
     ];
 
     initLua = ''
-      vim.env.CODEDIFF_WATCHER_PATH = "${codediff-watcher}/codediff-watcher"
-      vim.lsp.enable(vim.json.decode([=[${builtins.toJSON (builtins.attrNames lsp-servers)}]=]))
+      vim.lsp.enable(${lib.generators.toLua { } (builtins.attrNames lsp-servers)})
     '';
   };
 

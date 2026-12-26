@@ -20,8 +20,6 @@
     vim
   ];
 
-  programs.zsh.enable = true;
-
   system.defaults = {
     finder._FXShowPosixPathInTitle = true;
     loginwindow.GuestEnabled = false;
